@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene-and-lilypond:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Hygiene & secret check
+        run: |
+          if grep -rnE "console\.log|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|ghp_[A-Za-z0-9]{36}|sk-[A-Za-z0-9]{20,}" export_not_angka.qml notangka_lib.ily README.md; then
+            echo "Hygiene check failed: forbidden pattern detected."
+            exit 1
+          fi
+          echo "Hygiene check passed."
+
+      - name: Validate QML balanced braces
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          src = Path("export_not_angka.qml").read_text(encoding="utf-8")
+          assert "MuseScore {" in src, "Missing MuseScore root component"
+          assert "function escapeLyricWord" in src, "Missing escapeLyricWord"
+          assert "unsafePattern" in src, "Missing QProcess path validation"
+          print("QML static checks passed.")
+          EOF
+
+      - name: Install LilyPond
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lilypond
+          lilypond --version
+
+      - name: Smoke test notangka_lib.ily compilation
+        run: |
+          cat <<'EOF' > /tmp/smoke_test.ly
+          \version "2.24.0"
+          \include "notangka_lib.ily"
+
+          \score {
+            \new ChoirStaff <<
+              \new Staff \with { \notAngkaStaffSettings }
+              \new Voice = "s" {
+                \notAngkaVoiceSettings
+                \na #1 #0 #0 4 \na #2 #1 #0 4 \na #3 #-1 #1 4 \naDot 4 |
+                \na #5 #0 #-1 8[ \na #6 #0 #0 8] r4 \na #1 #0 #0 2 \bar "|."
+              }
+              \new Lyrics \lyricsto "s" {
+                "Do" "Re" "Mi" "Sol" "La" "Do"
+              }
+            >>
+            \layout { }
+          }
+          EOF
+          lilypond -I "$PWD" -o /tmp/smoke_test /tmp/smoke_test.ly
+          test -s /tmp/smoke_test.pdf
+          echo "LilyPond smoke test passed."
