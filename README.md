@@ -1,6 +1,6 @@
 # Export Not Angka (LilyPond) — Plugin MuseScore 4
 
-[![CI](https://github.com/CariacouP/plugin-numerical-notes/actions/workflows/ci.yml/badge.svg)](https://github.com/CariacouP/plugin-numerical-notes/actions/workflows/ci.yml)
+[![CI](https://github.com/CariacouP/musescore-not-angka-indonesian-notation/actions/workflows/ci.yml/badge.svg)](https://github.com/CariacouP/musescore-not-angka-indonesian-notation/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![MuseScore 4](https://img.shields.io/badge/MuseScore-4.0%2B-1f74bc)
 ![LilyPond](https://img.shields.io/badge/LilyPond-2.22%2B-4c9a2a)
