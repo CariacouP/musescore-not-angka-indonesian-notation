@@ -1,83 +1,83 @@
-# Export Not Angka (LilyPond) — Plugin MuseScore 4
+# Export Not Angka (LilyPond) — MuseScore 4 Plugin
 
 [![CI](https://github.com/CariacouP/musescore-not-angka-indonesian-notation/actions/workflows/ci.yml/badge.svg)](https://github.com/CariacouP/musescore-not-angka-indonesian-notation/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![MuseScore 4](https://img.shields.io/badge/MuseScore-4.0%2B-1f74bc)
 ![LilyPond](https://img.shields.io/badge/LilyPond-2.22%2B-4c9a2a)
 
-Plugin MuseScore 4 (`export_not_angka.qml`) pour exporter une partition chorale vers LilyPond (`.ly`) en notation numérique indonésienne (*Not Angka*) avec reconstruction automatique des paroles.
+MuseScore 4 plugin (`export_not_angka.qml`) to export choral scores to LilyPond (`.ly`) in Indonesian numerical notation (*Not Angka*) with automatic lyrics reconstruction.
 
-## Fichiers du dépôt
+## Repository Files
 
-- `export_not_angka.qml` : plugin MuseScore 4 (QML/JavaScript).
-- `notangka_lib.ily` : bibliothèque LilyPond/Scheme autonome (également intégrable directement dans le `.ly`).
+- `export_not_angka.qml`: MuseScore 4 plugin (QML/JavaScript).
+- `notangka_lib.ily`: standalone LilyPond/Scheme library (can also be embedded directly inside the generated `.ly` file).
 
-## Installation dans MuseScore 4
+## Installation in MuseScore 4
 
 ### macOS
-1. Copiez `export_not_angka.qml` dans :
+1. Copy `export_not_angka.qml` to:
    ```bash
    ~/Documents/MuseScore4/Plugins/
    ```
-2. Ouvrez **MuseScore 4** → menu **Plugins** → **Gérer les plugins**.
-3. Cochez **Export Not Angka (LilyPond)** puis cliquez sur **OK**.
+2. Open **MuseScore 4** → **Plugins** → **Plugin Manager**.
+3. Enable **Export Not Angka (LilyPond)** and click **OK**.
 
 ### Windows
-1. Copiez `export_not_angka.qml` dans :
+1. Copy `export_not_angka.qml` to:
    ```text
    %USERPROFILE%\Documents\MuseScore4\Plugins\
    ```
-2. Ouvrez **MuseScore 4** → menu **Plugins** → **Gérer les plugins**.
-3. Cochez **Export Not Angka (LilyPond)** puis cliquez sur **OK**.
+2. Open **MuseScore 4** → **Plugins** → **Plugin Manager**.
+3. Enable **Export Not Angka (LilyPond)** and click **OK**.
 
 ### Linux
-1. Copiez `export_not_angka.qml` dans :
+1. Copy `export_not_angka.qml` to:
    ```bash
    ~/Documents/MuseScore4/Plugins/
    ```
-2. Ouvrez **MuseScore 4** → menu **Plugins** → **Gérer les plugins**.
-3. Cochez **Export Not Angka (LilyPond)** puis cliquez sur **OK**.
+2. Open **MuseScore 4** → **Plugins** → **Plugin Manager**.
+3. Enable **Export Not Angka (LilyPond)** and click **OK**.
 
-## Utilisation
+## Usage
 
-1. Ouvrez votre partition chorale (2 portées SA/TB ou 4 portées SATB).
-2. Lancez **Plugins** → **Export Not Angka (LilyPond)**.
-3. Vérifiez la tonique (`1 = ...`) et le mode (**Majeur** ou **Relatif mineur**).
-4. Choisissez le mode de paroles :
-   - **Mode Choral Compact** : ligne commune sous la Basse, séparation automatique en cas de décalage polyphonique.
-   - **Mode Complet** : une ligne reconstruite sous chaque voix.
-5. Sélectionnez le fichier `.ly` de destination et cliquez sur **Exporter (.ly)**.
+1. Open your choral score (2-staff SA/TB or 4-staff SATB).
+2. Run **Plugins** → **Export Not Angka (LilyPond)**.
+3. Verify the tonic (`1 = ...`) and mode (**Major** or **Relative minor**).
+4. Choose the lyrics layout mode:
+   - **Compact Choral Mode**: shared lyric line under Bass, automatic split when voices diverge polyphonically.
+   - **Full Mode**: reconstructed lyric line under each voice.
+5. Select the destination `.ly` file and click **Export (.ly)**.
 
-## Compilation LilyPond
+## Compiling with LilyPond
 
-### Installer LilyPond (si absent)
-- **macOS (Homebrew)** :
+### Install LilyPond (if not installed)
+- **macOS (Homebrew)**:
   ```bash
   brew install lilypond
   ```
-- **Windows (winget)** :
+- **Windows (winget)**:
   ```powershell
   winget install LilyPond.LilyPond
   ```
-- **Linux (Debian/Ubuntu)** :
+- **Linux (Debian/Ubuntu)**:
   ```bash
   sudo apt install lilypond
   ```
 
-### Compiler le fichier exporté en PDF
+### Compile the exported file to PDF
 ```bash
-lilypond mon_chant_not_angka.ly
+lilypond my_song_not_angka.ly
 ```
-La commande génère `mon_chant_not_angka.pdf` dans le même dossier.
+This generates `my_song_not_angka.pdf` in the same folder.
 
-> Pour compiler directement depuis le plugin, cochez **Compiler en PDF avec LilyPond** et renseignez le chemin du binaire (ex. `/opt/homebrew/bin/lilypond` sur macOS Apple Silicon).
+> To compile directly from the plugin, check **Compile to PDF with LilyPond** and provide the binary path (e.g. `/opt/homebrew/bin/lilypond` on Apple Silicon macOS).
 
-## Sécurité
+## Security
 
-Consultez [SECURITY.md](SECURITY.md) pour la politique de signalement et les recommandations d'usage sur des partitions tierces.
+See [SECURITY.md](SECURITY.md) for the vulnerability disclosure policy and safety guidance when compiling third-party scores.
 
-## Contribuer & Licence
+## Contributing & License
 
-- Contributions : voir [CONTRIBUTING.md](CONTRIBUTING.md).
-- Historique des versions : voir [CHANGELOG.md](CHANGELOG.md).
-- Licence : [MIT](LICENSE).
+- Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md).
+- Changelog: see [CHANGELOG.md](CHANGELOG.md).
+- License: [MIT](LICENSE).
