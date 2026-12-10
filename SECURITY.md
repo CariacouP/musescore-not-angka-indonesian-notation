@@ -1,17 +1,17 @@
-# Politique de sécurité
+# Security Policy
 
-## Versions supportées
+## Supported Versions
 
-| Version | Supportée |
+| Version | Supported |
 | :--- | :--- |
-| 1.x | Oui |
+| 1.x | Yes |
 
-## Signaler une vulnérabilité
+## Reporting a Vulnerability
 
-Utilisez l'onglet **Security → Advisories → Report a vulnerability** sur GitHub pour signaler une faille en privé.
-N'ouvrez pas d'issue publique pour un problème de sécurité.
+Use the **Security → Advisories → Report a vulnerability** tab on GitHub to report a vulnerability privately.
+Do not open a public issue for a security flaw.
 
-## Bonnes pratiques d'utilisation
+## Security Best Practices
 
-- N'activez la compilation automatique LilyPond que sur des partitions `.mscz` de confiance.
-- Inspectez le fichier `.ly` généré avant compilation si la partition source provient d'un tiers.
+- Enable automatic LilyPond PDF compilation only for trusted `.mscz` scores.
+- Inspect the generated `.ly` file before compiling if the source score comes from a third party.

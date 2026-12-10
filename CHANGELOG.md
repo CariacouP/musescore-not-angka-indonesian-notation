@@ -1,16 +1,16 @@
 # Changelog
 
-Tous les changements notables de ce projet sont documentés ici.
+All notable changes to this project are documented in this file.
 
 ## [1.0.0] - 2026-12-11
 
-### Ajouté
-- Plugin MuseScore 4 (`export_not_angka.qml`) pour exporter des partitions chorales en notation numérique indonésienne (*Not Angka*) vers LilyPond (`.ly`).
-- Bibliothèque LilyPond/Scheme autonome (`notangka_lib.ily`) compatible LilyPond 2.22+ / 2.24+.
-- Modes de paroles **Choral Compact SATB** (détection automatique des divergences) et **Complet**.
-- Compilation PDF optionnelle directe via LilyPond.
-- Workflow GitHub Actions (scan hygiène/secrets + test de compilation LilyPond).
+### Added
+- MuseScore 4 plugin (`export_not_angka.qml`) to export choral scores to Indonesian numerical notation (*Not Angka*) via LilyPond (`.ly`).
+- Standalone LilyPond/Scheme library (`notangka_lib.ily`) compatible with LilyPond 2.22+ / 2.24+.
+- **Compact Choral SATB** lyrics mode (automatic divergence detection) and **Full** lyrics mode.
+- Optional direct PDF compilation via LilyPond.
+- GitHub Actions CI workflow (hygiene/secret scan and LilyPond compilation smoke test).
 
-### Sécurité
-- Échappement systématique des paroles entre guillemets pour neutraliser l'injection de code Scheme/LilyPond.
-- Validation stricte des chemins et du binaire avant exécution de `QProcess`.
+### Security
+- Systematic double-quoting of lyrics to neutralize LilyPond/Scheme code injection.
+- Strict path and binary validation before executing `QProcess`.

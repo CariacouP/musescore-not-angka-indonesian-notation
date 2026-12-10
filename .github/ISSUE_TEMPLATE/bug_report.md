@@ -1,20 +1,20 @@
 ---
-name: Rapport de bug
-about: Signaler un dysfonctionnement du plugin ou du rendu LilyPond
+name: Bug report
+about: Report a bug in the plugin or LilyPond output
 labels: bug
 ---
 
 ## Description
-Décrivez clairement le problème rencontré.
+Clearly describe the issue.
 
-## Environnement
-- OS : (macOS / Windows / Linux)
-- Version MuseScore : (ex. 4.4.3)
-- Version LilyPond : (ex. 2.24.4)
+## Environment
+- OS: (macOS / Windows / Linux)
+- MuseScore version: (e.g. 4.4.3)
+- LilyPond version: (e.g. 2.24.4)
 
-## Étapes pour reproduire
+## Steps to Reproduce
 1. ...
 2. ...
 
-## Comportement attendu vs observé
+## Expected vs. Actual Behavior
 ...

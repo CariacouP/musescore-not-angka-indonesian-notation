@@ -1,11 +1,11 @@
 ---
-name: Proposition d'amélioration
-about: Suggérer une fonctionnalité pour le plugin Not Angka
+name: Feature request
+about: Suggest an enhancement for the Not Angka plugin
 labels: enhancement
 ---
 
-## Besoin
-Décrivez le cas d'usage choral ou musical.
+## Use Case
+Describe the choral or musical use case.
 
-## Solution envisagée
-Décrivez le comportement souhaité.
+## Proposed Solution
+Describe the expected behavior.
