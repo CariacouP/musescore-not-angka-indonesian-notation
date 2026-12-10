@@ -1,9 +1,13 @@
 # Export Not Angka (LilyPond) — MuseScore 4 Plugin
 
 [![CI](https://github.com/CariacouP/musescore-not-angka-indonesian-notation/actions/workflows/ci.yml/badge.svg)](https://github.com/CariacouP/musescore-not-angka-indonesian-notation/actions/workflows/ci.yml)
+[![Status: Beta](https://img.shields.io/badge/Status-Beta-orange.svg)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![MuseScore 4](https://img.shields.io/badge/MuseScore-4.0%2B-1f74bc)
 ![LilyPond](https://img.shields.io/badge/LilyPond-2.22%2B-4c9a2a)
+
+> [!NOTE]
+> **Beta release:** This plugin is currently in beta and likely still contains bugs or edge cases (complex polyphony, tuplets, lyrics alignment). Bug reports, suggestions, and Pull Requests are very welcome — see [Issues](https://github.com/CariacouP/musescore-not-angka-indonesian-notation/issues) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 MuseScore 4 plugin (`export_not_angka.qml`) to export choral scores to LilyPond (`.ly`) in Indonesian numerical notation (*Not Angka*) with automatic lyrics reconstruction.
 
