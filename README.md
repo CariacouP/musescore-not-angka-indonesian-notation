@@ -1,5 +1,7 @@
 # Export Not Angka (LilyPond) — MuseScore 4 Plugin
 
+🌐 **English** | [Bahasa Indonesia](README.id.md)
+
 [![CI](https://github.com/CariacouP/musescore-not-angka-indonesian-notation/actions/workflows/ci.yml/badge.svg)](https://github.com/CariacouP/musescore-not-angka-indonesian-notation/actions/workflows/ci.yml)
 [![Status: Beta](https://img.shields.io/badge/Status-Beta-orange.svg)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
