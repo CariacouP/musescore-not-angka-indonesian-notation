@@ -1915,8 +1915,11 @@ MuseScore {
         if (checkRunLilypond.checked) {
             var bin = lilyBinField.text.trim() || "lilypond"
             var outDir = dirName(outputFilePath)
-            var unsafePattern = /["`\r\n\0;|&<>]/
-            if (unsafePattern.test(bin) || unsafePattern.test(outDir) || unsafePattern.test(outputFilePath) || outputFilePath.charAt(0) === "-") {
+            var unsafePattern = /["'`$()\r\n\0;|&<>]/
+            var hasBackslashOnUnix = (Qt.platform.os !== "windows") && (/\\/.test(bin) || /\\/.test(outDir) || /\\/.test(outputFilePath))
+            if (unsafePattern.test(bin) || unsafePattern.test(outDir) || unsafePattern.test(outputFilePath) ||
+                hasBackslashOnUnix ||
+                bin.charAt(0) === "-" || outDir.charAt(0) === "-" || outputFilePath.charAt(0) === "-") {
                 statusLabel.color = "#c0392b"
                 statusLabel.text = tr("statusUnsafePath")
                 return

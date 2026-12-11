@@ -14,15 +14,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Hygiene & secret check
         run: |
-          if grep -rnE "console\.log|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|ghp_[A-Za-z0-9]{36}|sk-[A-Za-z0-9]{20,}" export_not_angka.qml notangka_lib.ily README.md; then
-            echo "Hygiene check failed: forbidden pattern detected."
+          if grep -rnE "console\.log" export_not_angka.qml notangka_lib.ily; then
+            echo "Hygiene check failed: console.log detected in code."
             exit 1
           fi
-          echo "Hygiene check passed."
+          if git ls-files | grep -v '^\.github/workflows/ci\.yml$' | xargs grep -InE "BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|ghp_[A-Za-z0-9]{36}|sk-[A-Za-z0-9]{20,}"; then
+            echo "Security check failed: potential secret detected."
+            exit 1
+          fi
+          echo "Hygiene and secret checks passed."
 
       - name: Validate QML balanced braces
         run: |

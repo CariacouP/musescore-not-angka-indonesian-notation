@@ -30,7 +30,7 @@ MuseScore 4 plugin (`export_not_angka.qml`) to export choral scores to LilyPond 
 Download the latest `.zip` archive from [Releases](https://github.com/CariacouP/musescore-not-angka-indonesian-notation/releases) and extract the `export_not_angka/` folder into your MuseScore 4 `Plugins` directory:
 
 ### macOS
-1. Copy `export_not_angka.qml` to:
+1. Copy `export_not_angka/` (or `export_not_angka.qml`) to:
    ```bash
    ~/Documents/MuseScore4/Plugins/
    ```
@@ -38,7 +38,7 @@ Download the latest `.zip` archive from [Releases](https://github.com/CariacouP/
 3. Enable **Export Not Angka (LilyPond)** and click **OK**.
 
 ### Windows
-1. Copy `export_not_angka.qml` to:
+1. Copy `export_not_angka/` (or `export_not_angka.qml`) to:
    ```text
    %USERPROFILE%\Documents\MuseScore4\Plugins\
    ```
@@ -46,7 +46,7 @@ Download the latest `.zip` archive from [Releases](https://github.com/CariacouP/
 3. Enable **Export Not Angka (LilyPond)** and click **OK**.
 
 ### Linux
-1. Copy `export_not_angka.qml` to:
+1. Copy `export_not_angka/` (or `export_not_angka.qml`) to:
    ```bash
    ~/Documents/MuseScore4/Plugins/
    ```
