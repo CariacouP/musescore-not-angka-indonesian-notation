@@ -13,10 +13,13 @@ MuseScore 4 plugin (`export_not_angka.qml`) to export choral scores to LilyPond 
 
 ## Repository Files
 
-- `export_not_angka.qml`: MuseScore 4 plugin (QML/JavaScript).
+- `export_not_angka.qml`: MuseScore 4 plugin (QML/JavaScript) with built-in UI localization (`English`, `Français`, `Bahasa Indonesia`).
 - `notangka_lib.ily`: standalone LilyPond/Scheme library (can also be embedded directly inside the generated `.ly` file).
+- `thumbnail.png`: plugin icon for MuseScore 4 Plugin Manager.
 
 ## Installation in MuseScore 4
+
+Download the latest `.zip` archive from [Releases](https://github.com/CariacouP/musescore-not-angka-indonesian-notation/releases) and extract the `export_not_angka/` folder into your MuseScore 4 `Plugins` directory:
 
 ### macOS
 1. Copy `export_not_angka.qml` to:

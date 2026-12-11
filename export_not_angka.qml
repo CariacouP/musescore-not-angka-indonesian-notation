@@ -14,14 +14,203 @@ MuseScore {
     id: pluginRoot
 
     title: "Export Not Angka (LilyPond)"
-    description: "Exporte la partition en notation numérique indonésienne (Not Angka) vers LilyPond (.ly) avec reconstruction intelligente des paroles chorales."
-    version: "1.0.0"
+    description: "Exports choral scores to Indonesian numerical notation (Not Angka) in LilyPond (.ly) with automatic choral lyrics reconstruction."
+    version: "1.0.0-beta.1"
     categoryCode: "export"
     pluginType: "dialog"
+    thumbnailName: "thumbnail.png"
     requiresScore: true
 
-    width: 620
-    height: 650
+    width: 640
+    height: 670
+
+    // --- UI Localization (EN default, FR, ID) ---
+    property string uiLang: "en"
+    readonly property var langCodes: ["en", "fr", "id"]
+    readonly property var i18n: ({
+        en: {
+            headerTitle: "LilyPond Export — Not Angka (Indonesian Notation)",
+            langLabel: "Language:",
+            groupHeaderKey: "1. Header and Key (Movable Do)",
+            titleLabel: "Title:",
+            titlePlaceholder: "Song title",
+            composerLabel: "Composer:",
+            composerPlaceholder: "Composer / Arranger (optional)",
+            tonicLabel: "Tonic (1 = ...):",
+            modeLabel: "Mode:",
+            majorRadio: "Major (1 = Do)",
+            minorRadio: "Relative minor (6 = La)",
+            detectedPrefix: "Detected from score: key signature ",
+            detectedTime: " | time ",
+            groupLyrics: "2. Choral Lyrics",
+            lyricsCompact: "Compact SATB Choral Mode (1 shared line under B, auto-split on divergence)",
+            lyricsFull: "Full Mode (reconstructed lyric line under each voice)",
+            groupOutput: "3. Output File and Compilation",
+            pathPlaceholder: "Choose destination .ly file...",
+            browseBtn: "Browse...",
+            embedLib: "100% standalone .ly file (embed notangka_lib.ily in header)",
+            compilePdf: "Compile to PDF with LilyPond:",
+            lilyBinPlaceholder: "Path to lilypond (e.g. /opt/homebrew/bin/lilypond)",
+            statusReady: "Ready to export.",
+            statusNoScore: "No score open.",
+            statusNoNotes: "No notes detected in the score.",
+            statusWriteError: "Write error: ",
+            statusWriteDenied: "Write denied by MuseScore 4: save inside ~/Documents/MuseScore4/Scores/ (allowed folder).",
+            statusExportOk: "Export succeeded: ",
+            statusUnsafePath: "Invalid LilyPond path or binary (disallowed characters). Compile manually via terminal.",
+            statusCompiling: "Compiling with LilyPond...",
+            statusPdfOk: "Export .ly + PDF compilation finished in: ",
+            statusPdfFallback: ".ly file written, but LilyPond could not be launched from MuseScore. Compile via terminal: lilypond ",
+            closeBtn: "Close",
+            exportLyPdfBtn: "Export (.ly + PDF)",
+            exportLyBtn: "Export (.ly)",
+            dialogTitle: "Save Not Angka LilyPond File",
+            dialogFilterLy: "LilyPond Files (*.ly)",
+            dialogFilterAll: "All Files (*)",
+            minorTag: "minor",
+            defaultTitle: "Not Angka Score",
+            tonicItems: [
+                "1 = C  (rel. A minor)",
+                "1 = Db / C#  (rel. Bb minor)",
+                "1 = D  (rel. B minor)",
+                "1 = Eb  (rel. C minor)",
+                "1 = E  (rel. C# minor)",
+                "1 = F  (rel. D minor)",
+                "1 = F# / Gb  (rel. D# minor)",
+                "1 = G  (rel. E minor)",
+                "1 = Ab  (rel. F minor)",
+                "1 = A  (rel. F# minor)",
+                "1 = Bb  (rel. G minor)",
+                "1 = B  (rel. G# minor)"
+            ]
+        },
+        fr: {
+            headerTitle: "Export LilyPond — Not Angka (Notation indonésienne)",
+            langLabel: "Langue :",
+            groupHeaderKey: "1. En-tête et Tonalité (Do mobile)",
+            titleLabel: "Titre :",
+            titlePlaceholder: "Titre du chant",
+            composerLabel: "Compositeur :",
+            composerPlaceholder: "Compositeur / Arrangeur (optionnel)",
+            tonicLabel: "Tonique (1 = ...) :",
+            modeLabel: "Mode :",
+            majorRadio: "Majeur (1 = Do)",
+            minorRadio: "Relatif mineur (6 = La)",
+            detectedPrefix: "Détecté depuis la partition : armure ",
+            detectedTime: " | mesure ",
+            groupLyrics: "2. Paroles chorales",
+            lyricsCompact: "Mode Choral Compact SATB (1 seule ligne sous B, séparation auto si décalage)",
+            lyricsFull: "Mode Complet (une ligne de paroles reconstruite sous chaque voix)",
+            groupOutput: "3. Fichier de sortie et compilation",
+            pathPlaceholder: "Choisir l'emplacement du fichier .ly...",
+            browseBtn: "Parcourir...",
+            embedLib: "Fichier .ly 100 % autonome (intégrer notangka_lib.ily en en-tête)",
+            compilePdf: "Compiler en PDF avec LilyPond :",
+            lilyBinPlaceholder: "Chemin vers lilypond (ex: /opt/homebrew/bin/lilypond)",
+            statusReady: "Prêt à exporter.",
+            statusNoScore: "Aucune partition ouverte.",
+            statusNoNotes: "Aucune note détectée dans la partition.",
+            statusWriteError: "Erreur d'écriture : ",
+            statusWriteDenied: "Écriture refusée par MuseScore 4 : enregistrez dans ~/Documents/MuseScore4/Scores/ (dossier autorisé).",
+            statusExportOk: "Export réussi : ",
+            statusUnsafePath: "Chemin ou binaire LilyPond invalide (caractères non autorisés). Compilez manuellement via terminal.",
+            statusCompiling: "Compilation LilyPond en cours...",
+            statusPdfOk: "Export .ly + compilation PDF terminés dans : ",
+            statusPdfFallback: "Fichier .ly écrit, mais LilyPond n'a pas pu être lancé depuis MuseScore. Compilez via terminal : lilypond ",
+            closeBtn: "Fermer",
+            exportLyPdfBtn: "Exporter (.ly + PDF)",
+            exportLyBtn: "Exporter (.ly)",
+            dialogTitle: "Enregistrer le fichier LilyPond Not Angka",
+            dialogFilterLy: "Fichiers LilyPond (*.ly)",
+            dialogFilterAll: "Tous les fichiers (*)",
+            minorTag: "mineur",
+            defaultTitle: "Partition Not Angka",
+            tonicItems: [
+                "1 = C  (rel. La mineur)",
+                "1 = Db / C#  (rel. Sib mineur)",
+                "1 = D  (rel. Si mineur)",
+                "1 = Eb  (rel. Do mineur)",
+                "1 = E  (rel. Do# mineur)",
+                "1 = F  (rel. Ré mineur)",
+                "1 = F# / Gb  (rel. Ré# mineur)",
+                "1 = G  (rel. Mi mineur)",
+                "1 = Ab  (rel. Fa mineur)",
+                "1 = A  (rel. Fa# mineur)",
+                "1 = Bb  (rel. Sol mineur)",
+                "1 = B  (rel. Sol# mineur)"
+            ]
+        },
+        id: {
+            headerTitle: "Ekspor LilyPond — Not Angka",
+            langLabel: "Bahasa:",
+            groupHeaderKey: "1. Judul dan Nada Dasar (Do = ...)",
+            titleLabel: "Judul:",
+            titlePlaceholder: "Judul lagu",
+            composerLabel: "Komponis:",
+            composerPlaceholder: "Komponis / Aransemen (opsional)",
+            tonicLabel: "Nada dasar (1 = ...):",
+            modeLabel: "Tangga nada:",
+            majorRadio: "Mayor (1 = Do)",
+            minorRadio: "Minor relatif (6 = La)",
+            detectedPrefix: "Terdeteksi dari partitur: tanda mula ",
+            detectedTime: " | birama ",
+            groupLyrics: "2. Lirik Paduan Suara",
+            lyricsCompact: "Mode Paduan Suara Ringkas SATB (1 baris di bawah B, pisah otomatis jika berbeda)",
+            lyricsFull: "Mode Lengkap (baris lirik direkonstruksi di bawah setiap suara)",
+            groupOutput: "3. Berkas Keluaran dan Kompilasi",
+            pathPlaceholder: "Pilih lokasi berkas .ly...",
+            browseBtn: "Telusuri...",
+            embedLib: "Berkas .ly mandiri 100% (sertakan notangka_lib.ily di header)",
+            compilePdf: "Kompilasi ke PDF dengan LilyPond:",
+            lilyBinPlaceholder: "Lokasi biner lilypond (mis. /opt/homebrew/bin/lilypond)",
+            statusReady: "Siap mengekspor.",
+            statusNoScore: "Tidak ada partitur terbuka.",
+            statusNoNotes: "Tidak ada not terdeteksi di partitur.",
+            statusWriteError: "Kesalahan penulisan: ",
+            statusWriteDenied: "Penulisan ditolak MuseScore 4: simpan di ~/Documents/MuseScore4/Scores/ (folder diizinkan).",
+            statusExportOk: "Ekspor berhasil: ",
+            statusUnsafePath: "Lokasi atau biner LilyPond tidak valid (karakter terlarang). Kompilasi manual lewat terminal.",
+            statusCompiling: "Mengompilasi dengan LilyPond...",
+            statusPdfOk: "Ekspor .ly + kompilasi PDF selesai di: ",
+            statusPdfFallback: "Berkas .ly tersimpan, tetapi LilyPond gagal dijalankan dari MuseScore. Kompilasi lewat terminal: lilypond ",
+            closeBtn: "Tutup",
+            exportLyPdfBtn: "Ekspor (.ly + PDF)",
+            exportLyBtn: "Ekspor (.ly)",
+            dialogTitle: "Simpan Berkas LilyPond Not Angka",
+            dialogFilterLy: "Berkas LilyPond (*.ly)",
+            dialogFilterAll: "Semua Berkas (*)",
+            minorTag: "minor",
+            defaultTitle: "Partitur Not Angka",
+            tonicItems: [
+                "1 = C  (rel. A minor)",
+                "1 = Db / C#  (rel. Bb minor)",
+                "1 = D  (rel. B minor)",
+                "1 = Eb  (rel. C minor)",
+                "1 = E  (rel. C# minor)",
+                "1 = F  (rel. D minor)",
+                "1 = F# / Gb  (rel. D# minor)",
+                "1 = G  (rel. E minor)",
+                "1 = Ab  (rel. F minor)",
+                "1 = A  (rel. F# minor)",
+                "1 = Bb  (rel. G minor)",
+                "1 = B  (rel. G# minor)"
+            ]
+        }
+    })
+
+    function tr(key) {
+        var dict = i18n[uiLang] || i18n.en
+        return (dict[key] !== undefined) ? dict[key] : (i18n.en[key] || key)
+    }
+
+    function detectInitialLanguage() {
+        try {
+            var loc = Qt.locale().name.toLowerCase()
+            if (loc.indexOf("fr") === 0) return "fr"
+            if (loc.indexOf("id") === 0 || loc.indexOf("in") === 0) return "id"
+        } catch (e) {}
+        return "en"
+    }
 
     // --- État détecté de la partition ---
     property int detectedFifths: 0
@@ -56,7 +245,7 @@ MuseScore {
     FileIO {
         id: fileWriter
         onError: function(msg) {
-            statusLabel.text = "Erreur d'écriture : " + msg
+            statusLabel.text = tr("statusWriteError") + msg
             statusLabel.color = "#c0392b"
         }
     }
@@ -67,10 +256,10 @@ MuseScore {
 
     QtDialogs.FileDialog {
         id: saveFileDialog
-        title: "Enregistrer le fichier LilyPond Not Angka"
+        title: tr("dialogTitle")
         fileMode: QtDialogs.FileDialog.SaveFile
         defaultSuffix: "ly"
-        nameFilters: ["Fichiers LilyPond (*.ly)", "Tous les fichiers (*)"]
+        nameFilters: [tr("dialogFilterLy"), tr("dialogFilterAll")]
         onAccepted: {
             var p = urlToLocalPath(saveFileDialog.selectedFile.toString())
             if (p) {
@@ -86,15 +275,17 @@ MuseScore {
     }
 
     onRun: {
+        uiLang = detectInitialLanguage()
+        langCombo.currentIndex = Math.max(0, langCodes.indexOf(uiLang))
         if (!curScore) {
-            statusLabel.text = "Aucune partition ouverte."
+            statusLabel.text = tr("statusNoScore")
             return
         }
         detectScoreMetadata()
     }
 
     // ========================================================================
-    // INTERFACE UTILISATEUR (DIALOGUE D'EXPORT)
+    // USER INTERFACE (EXPORT DIALOG)
     // ========================================================================
     Rectangle {
         anchors.fill: parent
@@ -105,16 +296,40 @@ MuseScore {
             anchors.margins: 14
             spacing: 10
 
-            Label {
-                text: "Export LilyPond — Not Angka (Indonésie)"
-                font.pixelSize: 16
-                font.bold: true
-                color: "#1e293b"
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                Label {
+                    Layout.fillWidth: true
+                    text: tr("headerTitle")
+                    font.pixelSize: 16
+                    font.bold: true
+                    color: "#1e293b"
+                }
+
+                Label {
+                    text: tr("langLabel")
+                    font.pixelSize: 12
+                    color: "#475569"
+                }
+
+                ComboBox {
+                    id: langCombo
+                    implicitWidth: 140
+                    model: ["English", "Français", "Bahasa Indonesia"]
+                    currentIndex: 0
+                    onActivated: function(index) {
+                        var savedTonic = tonicCombo.currentIndex
+                        uiLang = langCodes[index] || "en"
+                        tonicCombo.currentIndex = savedTonic
+                    }
+                }
             }
 
-            // 1. En-tête & Tonalité
+            // 1. Header & Key
             GroupBox {
-                title: "1. En-tête et Tonalité (Do mobile)"
+                title: tr("groupHeaderKey")
                 Layout.fillWidth: true
 
                 GridLayout {
@@ -123,52 +338,39 @@ MuseScore {
                     columnSpacing: 12
                     rowSpacing: 6
 
-                    Label { text: "Titre :" }
+                    Label { text: tr("titleLabel") }
                     TextField {
                         id: titleField
                         Layout.fillWidth: true
-                        placeholderText: "Titre du chant"
+                        placeholderText: tr("titlePlaceholder")
                     }
 
-                    Label { text: "Compositeur :" }
+                    Label { text: tr("composerLabel") }
                     TextField {
                         id: composerField
                         Layout.fillWidth: true
-                        placeholderText: "Compositeur / Arrangeur (optionnel)"
+                        placeholderText: tr("composerPlaceholder")
                     }
 
-                    Label { text: "Tonique (1 = ...) :" }
+                    Label { text: tr("tonicLabel") }
                     ComboBox {
                         id: tonicCombo
                         Layout.fillWidth: true
-                        model: [
-                            "1 = C  (rel. La mineur)",
-                            "1 = Db / C#  (rel. Sib mineur)",
-                            "1 = D  (rel. Si mineur)",
-                            "1 = Eb  (rel. Do mineur)",
-                            "1 = E  (rel. Do# mineur)",
-                            "1 = F  (rel. Ré mineur)",
-                            "1 = F# / Gb  (rel. Ré# mineur)",
-                            "1 = G  (rel. Mi mineur)",
-                            "1 = Ab  (rel. Fa mineur)",
-                            "1 = A  (rel. Fa# mineur)",
-                            "1 = Bb  (rel. Sol mineur)",
-                            "1 = B  (rel. Sol# mineur)"
-                        ]
+                        model: tr("tonicItems")
                         currentIndex: detectedTonicIdx
                     }
 
-                    Label { text: "Mode :" }
+                    Label { text: tr("modeLabel") }
                     RowLayout {
                         spacing: 16
                         RadioButton {
                             id: radioMajor
-                            text: "Majeur (1 = Do)"
+                            text: tr("majorRadio")
                             checked: true
                         }
                         RadioButton {
                             id: radioMinor
-                            text: "Relatif mineur (6 = La)"
+                            text: tr("minorRadio")
                         }
                     }
 
@@ -176,17 +378,17 @@ MuseScore {
                         Layout.columnSpan: 2
                         font.pixelSize: 11
                         color: "#475569"
-                        text: "Détecté depuis la partition : armure " +
+                        text: tr("detectedPrefix") +
                               (detectedFifths >= 0 ? "+" + detectedFifths : detectedFifths) +
-                              " | mesure " + detectedTimeSig +
+                              tr("detectedTime") + detectedTimeSig +
                               (detectedTempo ? " | " + detectedTempo : "")
                     }
                 }
             }
 
-            // 2. Mode d'affichage des paroles
+            // 2. Choral Lyrics Mode
             GroupBox {
-                title: "2. Paroles chorales"
+                title: tr("groupLyrics")
                 Layout.fillWidth: true
 
                 ColumnLayout {
@@ -195,19 +397,19 @@ MuseScore {
 
                     RadioButton {
                         id: radioLyricsCompact
-                        text: "Mode Choral Compact SATB (1 seule ligne sous B, séparation auto si décalage)"
+                        text: tr("lyricsCompact")
                         checked: true
                     }
                     RadioButton {
                         id: radioLyricsFull
-                        text: "Mode Complet (une ligne de paroles reconstruite sous chaque voix)"
+                        text: tr("lyricsFull")
                     }
                 }
             }
 
-            // 3. Destination & Compilation LilyPond
+            // 3. Output & LilyPond Compilation
             GroupBox {
-                title: "3. Fichier de sortie et compilation"
+                title: tr("groupOutput")
                 Layout.fillWidth: true
 
                 ColumnLayout {
@@ -221,19 +423,19 @@ MuseScore {
                         TextField {
                             id: pathField
                             Layout.fillWidth: true
-                            placeholderText: "Choisir l'emplacement du fichier .ly..."
+                            placeholderText: tr("pathPlaceholder")
                             text: outputFilePath
                             onTextChanged: outputFilePath = text
                         }
                         Button {
-                            text: "Parcourir..."
+                            text: tr("browseBtn")
                             onClicked: saveFileDialog.open()
                         }
                     }
 
                     CheckBox {
                         id: checkEmbedLib
-                        text: "Fichier .ly 100 % autonome (intégrer notangka_lib.ily en en-tête)"
+                        text: tr("embedLib")
                         checked: true
                     }
 
@@ -243,7 +445,7 @@ MuseScore {
 
                         CheckBox {
                             id: checkRunLilypond
-                            text: "Compiler en PDF avec LilyPond :"
+                            text: tr("compilePdf")
                             checked: true
                         }
                         TextField {
@@ -251,33 +453,33 @@ MuseScore {
                             Layout.fillWidth: true
                             enabled: checkRunLilypond.checked
                             text: Qt.platform.os === "osx" ? "/opt/homebrew/bin/lilypond" : "lilypond"
-                            placeholderText: "Chemin vers lilypond (ex: /opt/homebrew/bin/lilypond)"
+                            placeholderText: tr("lilyBinPlaceholder")
                         }
                     }
                 }
             }
 
-            // Barre de statut
+            // Status bar
             Label {
                 id: statusLabel
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 font.pixelSize: 12
                 color: "#334155"
-                text: "Prêt à exporter."
+                text: tr("statusReady")
             }
 
-            // Boutons d'action
+            // Action buttons
             RowLayout {
                 Layout.fillWidth: true
                 Item { Layout.fillWidth: true }
 
                 Button {
-                    text: "Fermer"
+                    text: tr("closeBtn")
                     onClicked: quit()
                 }
                 Button {
-                    text: checkRunLilypond.checked ? "Exporter (.ly + PDF)" : "Exporter (.ly)"
+                    text: checkRunLilypond.checked ? tr("exportLyPdfBtn") : tr("exportLyBtn")
                     highlighted: true
                     onClicked: performExport()
                 }
@@ -373,7 +575,7 @@ MuseScore {
             var slash = Math.max(fp.lastIndexOf("/"), fp.lastIndexOf("\\"))
             title = (slash >= 0 ? fp.substring(slash + 1) : fp).replace(/\.[^/.]+$/, "")
         }
-        return { title: title || "Partition Not Angka", composer: composer }
+        return { title: title || tr("defaultTitle"), composer: composer }
     }
 
     function detectScoreMetadata() {
@@ -1448,7 +1650,7 @@ MuseScore {
         var compactMode = radioLyricsCompact.checked
 
         var tonicHeader = isMinor
-            ? ("6 = " + tonicInfo.relMinor + "  (1 = " + tonicInfo.label + ", mineur)")
+            ? ("6 = " + tonicInfo.relMinor + "  (1 = " + tonicInfo.label + ", " + tr("minorTag") + ")")
             : ("1 = " + tonicInfo.label)
 
         var activeVoices = detectActiveVoices()
@@ -1676,7 +1878,7 @@ MuseScore {
     // ========================================================================
     function performExport() {
         if (!curScore) {
-            statusLabel.text = "Aucune partition ouverte."
+            statusLabel.text = tr("statusNoScore")
             statusLabel.color = "#c0392b"
             return
         }
@@ -1687,7 +1889,7 @@ MuseScore {
 
         var lyContent = generateLilyPondDocument()
         if (!lyContent) {
-            statusLabel.text = "Aucune note détectée dans la partition."
+            statusLabel.text = tr("statusNoNotes")
             statusLabel.color = "#c0392b"
             return
         }
@@ -1702,13 +1904,13 @@ MuseScore {
         fileWriter.source = outputFilePath
         var ok = fileWriter.write(lyContent)
         if (!ok) {
-            statusLabel.text = "Écriture refusée par MuseScore 4 : enregistrez dans ~/Documents/MuseScore4/Scores/ (dossier autorisé)."
+            statusLabel.text = tr("statusWriteDenied")
             statusLabel.color = "#c0392b"
             return
         }
 
         statusLabel.color = "#15803d"
-        statusLabel.text = "Export réussi : " + outputFilePath
+        statusLabel.text = tr("statusExportOk") + outputFilePath
 
         if (checkRunLilypond.checked) {
             var bin = lilyBinField.text.trim() || "lilypond"
@@ -1716,21 +1918,21 @@ MuseScore {
             var unsafePattern = /["`\r\n\0;|&<>]/
             if (unsafePattern.test(bin) || unsafePattern.test(outDir) || unsafePattern.test(outputFilePath) || outputFilePath.charAt(0) === "-") {
                 statusLabel.color = "#c0392b"
-                statusLabel.text = "Chemin ou binaire LilyPond invalide (caractères non autorisés). Compilez manuellement via terminal."
+                statusLabel.text = tr("statusUnsafePath")
                 return
             }
             var binCmd = (bin.indexOf(" ") >= 0) ? ("\"" + bin + "\"") : bin
             var cmd = binCmd + " -o \"" + outDir + "\" \"" + outputFilePath + "\""
             statusLabel.color = "#1d4ed8"
-            statusLabel.text = "Compilation LilyPond en cours..."
+            statusLabel.text = tr("statusCompiling")
             lilyProcess.start(cmd)
             var finished = lilyProcess.waitForFinished(30000)
             if (finished) {
                 statusLabel.color = "#15803d"
-                statusLabel.text = "Export .ly + compilation PDF terminés dans : " + outDir
+                statusLabel.text = tr("statusPdfOk") + outDir
             } else {
                 statusLabel.color = "#b45309"
-                statusLabel.text = "Fichier .ly écrit, mais LilyPond n'a pas pu être lancé depuis MuseScore. Compilez via terminal : lilypond \"" + outputFilePath + "\""
+                statusLabel.text = tr("statusPdfFallback") + "\"" + outputFilePath + "\""
             }
         }
     }
