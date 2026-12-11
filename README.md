@@ -11,6 +11,12 @@
 
 MuseScore 4 plugin (`export_not_angka.qml`) to export choral scores to LilyPond (`.ly`) in Indonesian numerical notation (*Not Angka*) with automatic lyrics reconstruction.
 
+## Example (Before / After)
+
+| MuseScore 4 Score (Before) | Exported Not Angka PDF via LilyPond (After) |
+| :---: | :---: |
+| ![Before: MuseScore 4 SATB score](docs/images/example_before_musescore.png) | ![After: Exported Not Angka PDF](docs/images/example_after_not_angka.png) |
+
 ## Repository Files
 
 - `export_not_angka.qml`: MuseScore 4 plugin (QML/JavaScript) with built-in UI localization (`English`, `Français`, `Bahasa Indonesia`).
