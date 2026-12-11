@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- MuseScore 4.0+ (Qt 6)
+- MuseScore 4.4+ (Qt 6)
 - LilyPond 2.22+ (tested with 2.24+)
 
 ## Contribution Workflow

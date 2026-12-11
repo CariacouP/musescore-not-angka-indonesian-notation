@@ -1,6 +1,6 @@
 // ============================================================================
 // export_not_angka.qml — Plugin MuseScore 4 : Export LilyPond Not Angka
-// Compatible MuseScore 4.0+ (Qt 6 / MuseScore 4.4–4.7+)
+// Compatible MuseScore 4.4+ (Qt 6 / MuseScore 4.4–4.7+)
 // ============================================================================
 
 import QtQuick
@@ -16,7 +16,7 @@ MuseScore {
     title: "Export Not Angka (LilyPond)"
     description: "Exports choral scores to Indonesian numerical notation (Not Angka) in LilyPond (.ly) with automatic choral lyrics reconstruction."
     version: "1.0.0-beta.1"
-    categoryCode: "export"
+    categoryCode: "composing-arranging-tools"
     pluginType: "dialog"
     thumbnailName: "thumbnail.png"
     requiresScore: true

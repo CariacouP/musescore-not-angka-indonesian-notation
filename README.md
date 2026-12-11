@@ -5,7 +5,7 @@
 [![CI](https://github.com/CariacouP/musescore-not-angka-indonesian-notation/actions/workflows/ci.yml/badge.svg)](https://github.com/CariacouP/musescore-not-angka-indonesian-notation/actions/workflows/ci.yml)
 [![Status: Beta](https://img.shields.io/badge/Status-Beta-orange.svg)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![MuseScore 4](https://img.shields.io/badge/MuseScore-4.0%2B-1f74bc)
+![MuseScore 4](https://img.shields.io/badge/MuseScore-4.4%2B-1f74bc)
 ![LilyPond](https://img.shields.io/badge/LilyPond-2.22%2B-4c9a2a)
 
 > [!NOTE]
